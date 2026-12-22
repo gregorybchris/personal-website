@@ -22,8 +22,8 @@ readme = "README.md"
 requires-python = ">=3.13"
 version = "1.1.0"
 
-[tool.uv]
-dev-dependencies = [
+[dependency-groups]
+dev = [
   "covcheck[toml]>=0.4.3",
   "mypy>=2.1.0",
   "pytest-cov>=7.1.0",
@@ -31,6 +31,8 @@ dev-dependencies = [
   "ruff>=0.15.13",
   "semver>=3.0.4",
 ]
+
+[tool.uv]
 package = true
 
 [project.urls]
@@ -51,6 +53,7 @@ ignore_missing_imports = true
 plugins = ["pydantic.mypy"]
 
 [tool.ruff]
+extend-exclude = ["*.md"]
 line-length = 120
 src = ["src"]
 

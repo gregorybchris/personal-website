@@ -19,17 +19,17 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
 
       - name: Python 3.13 Setup
-        uses: actions/setup-python@v2
+        uses: actions/setup-python@v7
         with:
           python-version: "3.13"
 
       - name: Setup uv
-        uses: astral-sh/setup-uv@v6
+        uses: astral-sh/setup-uv@v10
         with:
-          version: 0.8.17
+          version: 0.14.0
           enable-cache: true
           cache-local-path: ~/.cache/uv
           cache-dependency-glob: backend/pyproject.toml
@@ -58,13 +58,13 @@ jobs:
         working-directory: backend
 
       - name: Upload coverage HTML
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: unit-coverage-html
           path: backend/htmlcov
 
       - name: Upload coverage XML
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: unit-coverage-xml
           path: backend/coverage.xml

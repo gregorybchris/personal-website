@@ -4,7 +4,7 @@ FROM python:3.13-slim-bookworm AS base
 # Builder stage with uv
 FROM base AS builder
 # Copy uv binary from official image
-COPY --from=ghcr.io/astral-sh/uv:0.4.9 /uv /bin/uv
+COPY --from=ghcr.io/astral-sh/uv:0.14.0 /uv /bin/uv
 # Recommended env flags for uv
 ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy
 WORKDIR /app
